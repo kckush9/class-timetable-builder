@@ -1420,11 +1420,24 @@ function renderRotation() {
         (t.alias ? " (" + esc(t.alias) + ")" : "") + " — " +
         esc(busy ? busyLabel(busy) : "Busy") + "</option>";
     }).join("");
-  if (keepQa.classId && byId(state.classes, keepQa.classId)) $("qaClass").value = keepQa.classId;
-  if (keepQa.venueId && byId(state.venues, keepQa.venueId)) $("qaVenue").value = keepQa.venueId;
-  else if (avail.freeVenues.length) $("qaVenue").value = avail.freeVenues[0].id;
-  if (keepQa.teacherId && byId(state.teachers, keepQa.teacherId)) $("qaTeacher").value = keepQa.teacherId;
-  else if (avail.freeTeachers.length) $("qaTeacher").value = avail.freeTeachers[0].id;
+  /* Keep the previous quick-assign picks only if they still fit this slot:
+     a class that now has a lecture, or a venue/teacher that is now busy,
+     must not stay pre-selected when the day or slot changes. */
+  if (keepQa.classId && avail.roomlessClasses.some((cls) => cls.id === keepQa.classId)) {
+    $("qaClass").value = keepQa.classId;
+  } else if (avail.roomlessClasses.length) {
+    $("qaClass").value = avail.roomlessClasses[0].id;
+  }
+  if (keepQa.venueId && avail.freeVenues.some((v) => v.id === keepQa.venueId)) {
+    $("qaVenue").value = keepQa.venueId;
+  } else if (avail.freeVenues.length) {
+    $("qaVenue").value = avail.freeVenues[0].id;
+  }
+  if (keepQa.teacherId && avail.freeTeachers.some((t) => t.id === keepQa.teacherId)) {
+    $("qaTeacher").value = keepQa.teacherId;
+  } else if (avail.freeTeachers.length) {
+    $("qaTeacher").value = avail.freeTeachers[0].id;
+  }
   updateQaVenueRequirement();
 
   renderRotationOverview(slots);
