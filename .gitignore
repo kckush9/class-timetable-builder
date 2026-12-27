@@ -1,0 +1,15 @@
+# Dependencies / tooling
+node_modules/
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local timetable backups and exports — may contain real personal data.
+# Never commit these to a public repository.
+class-timetable-builder-backup*.json
+timetable-entries*.csv
+*.backup.json
