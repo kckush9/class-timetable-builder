@@ -22,17 +22,17 @@ Built for the real weekend-class pattern many institutes run:
 
 ## Simple 4-step flow (for a teacher using it first time)
 
-The top of the page is a 4-step flow with plain English + Roman Punjabi
-labels, designed so you can share the link with a teacher and they can
+The top of the page is a 4-step flow in plain, simple English,
+designed so you can share the link with a teacher and they can
 make the timetable without training:
 
-1. **Data upload karo** — upload Teachers, Classes, Venues (and even the
+1. **Upload data** — upload Teachers, Classes, Venues (and even the
    full Lectures list) from an Excel file. Templates are downloadable.
-2. **Class chuno, lecture pao** — pick a day and a class, then fill
+2. **Choose a class, add lectures** — pick a day and a class, then fill
    Lecture 1, Lecture 2, … with time, subject, teacher and venue.
    Teacher/venue dropdowns show **Free** or **Busy (class)** for that slot.
-3. **Clash check karo** — teacher/venue/class clashes are listed live.
-4. **Print / Save karo** — print the day's timetable; everything
+3. **Check clashes** — teacher/venue/class clashes are listed live.
+4. **Print / Save** — print the day's timetable; everything
    auto-saves in the browser database.
 
 ## Excel upload
@@ -57,7 +57,7 @@ make the timetable without training:
 
 - **Lecture-wise entry:** select Day + Class; lectures appear in time
   order with start/end, subject code/name, teacher, venue and mode.
-  "+ Lecture add karo" adds the next slot (previous end + 5 minutes,
+  "+ Add lecture" adds the next slot (previous end + 5 minutes,
   1 hour). Every change auto-saves and re-checks clashes.
 - **Free Venue / Rotation:** venues are often fewer than classes, so
   classes rotate into rooms as slots free up. Pick a day and lecture
@@ -116,7 +116,7 @@ make the timetable without training:
    move your timetable to another computer.
 
 To start from a blank slate instead of the dummy data, use
-**Saara data clear karo** (clear all data) in Settings.
+**Clear all data** in Settings.
 
 ## Clash rules
 

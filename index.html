@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Class Timetable Builder — Timetable banao, clash check karo</title>
+  <title>Class Timetable Builder — Build your timetable, check clashes</title>
   <meta name="description" content="Simple timetable builder and clash finder. Upload teachers, classes and venues from Excel, add lectures class-wise, find free venues for rotation, check clashes and print. Your data stays in your browser.">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,7 +12,7 @@
     <div class="header-inner">
       <div>
         <h1>Class Timetable Builder</h1>
-        <p class="tagline">Timetable banao, clash check karo — offline, studio-online te laptop-online classes ikathe.</p>
+        <p class="tagline">Build your timetable and check clashes — offline, studio-online and laptop-online classes together.</p>
       </div>
       <div class="header-status">
         <span id="saveIndicator" class="save-indicator" role="status" aria-live="polite">Loading…</span>
@@ -20,8 +20,8 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Sections">
-      <a href="#uploadSection">1. Data upload</a>
-      <a href="#lectureSection">2. Lectures pao</a>
+      <a href="#uploadSection">1. Upload data</a>
+      <a href="#lectureSection">2. Add lectures</a>
       <a href="#rotationSection">Free Venue</a>
       <a href="#timetableSection">Timetable</a>
       <a href="#reportSection">3. Clash check</a>
@@ -31,76 +31,76 @@
 
   <main>
     <!-- Simple 4-step flow for a teacher using this first time -->
-    <section class="steps no-print" aria-label="Timetable banan de 4 step">
+    <section class="steps no-print" aria-label="4 steps to build your timetable">
       <button type="button" class="step-card" data-scroll="uploadSection">
         <span class="step-number">1</span>
-        <span class="step-title">Data upload karo</span>
-        <span class="step-sub">Teachers, Classes, Venues Excel file ton pao</span>
+        <span class="step-title">Upload data</span>
+        <span class="step-sub">Add Teachers, Classes and Venues from an Excel file</span>
       </button>
       <button type="button" class="step-card" data-scroll="lectureSection">
         <span class="step-number">2</span>
-        <span class="step-title">Class chuno, lecture pao</span>
-        <span class="step-sub">Har class de lecture, teacher te venue select karo</span>
+        <span class="step-title">Choose a class, add lectures</span>
+        <span class="step-sub">Select the teacher and venue for every lecture</span>
       </button>
       <button type="button" class="step-card" data-scroll="reportSection">
         <span class="step-number">3</span>
-        <span class="step-title">Clash check karo</span>
-        <span class="step-sub">Teacher / venue / class da clash hai taan ethe dikhega</span>
+        <span class="step-title">Check clashes</span>
+        <span class="step-sub">Any teacher / venue / class clash will show here</span>
       </button>
       <button type="button" class="step-card" data-scroll="timetableSection">
         <span class="step-number">4</span>
-        <span class="step-title">Print / Save karo</span>
-        <span class="step-sub">Timetable print karo, sab kuch aap save hunda hai</span>
+        <span class="step-title">Print / Save</span>
+        <span class="step-sub">Print the timetable — everything saves automatically</span>
       </button>
     </section>
 
     <!-- STEP 1: Excel upload -->
     <section id="uploadSection" class="card no-print" aria-labelledby="uploadHeading">
-      <h2 id="uploadHeading">Step 1 — Data upload karo (Excel file)</h2>
-      <p class="help-line">Ehda matlab: Teachers, Classes te Venues ik-ik karke likhan di lod nahi. Template download karo, Excel vich bharo, fer oh file ethe upload kar do. <strong>.xlsx te .csv dono chalde ne.</strong></p>
+      <h2 id="uploadHeading">Step 1 — Upload data (Excel file)</h2>
+      <p class="help-line">What this means: you do not need to type Teachers, Classes and Venues one by one. Download a template, fill it in Excel, then upload that file here. <strong>Both .xlsx and .csv files work.</strong></p>
       <p id="dataCounts" class="data-counts" role="status"></p>
 
       <div class="upload-grid">
         <div class="upload-box">
           <h3>Teachers</h3>
           <p class="muted">Columns: Name, Alias, Department</p>
-          <label class="btn btn-primary btn-big btn-file" for="uploadTeachersInput">Teacher file upload karo</label>
+          <label class="btn btn-primary btn-big btn-file" for="uploadTeachersInput">Upload teacher file</label>
           <input id="uploadTeachersInput" type="file" accept=".xlsx,.csv" class="visually-hidden">
-          <button type="button" class="btn" data-template="teachers">Teacher template download karo</button>
+          <button type="button" class="btn" data-template="teachers">Download teacher template</button>
         </div>
         <div class="upload-box">
           <h3>Classes</h3>
           <p class="muted">Columns: Class, Semester</p>
-          <label class="btn btn-primary btn-big btn-file" for="uploadClassesInput">Class file upload karo</label>
+          <label class="btn btn-primary btn-big btn-file" for="uploadClassesInput">Upload class file</label>
           <input id="uploadClassesInput" type="file" accept=".xlsx,.csv" class="visually-hidden">
-          <button type="button" class="btn" data-template="classes">Class template download karo</button>
+          <button type="button" class="btn" data-template="classes">Download class template</button>
         </div>
         <div class="upload-box">
           <h3>Venues (Rooms / Halls / Studios)</h3>
           <p class="muted">Columns: Code, Venue Name, Type</p>
-          <label class="btn btn-primary btn-big btn-file" for="uploadVenuesInput">Venue file upload karo</label>
+          <label class="btn btn-primary btn-big btn-file" for="uploadVenuesInput">Upload venue file</label>
           <input id="uploadVenuesInput" type="file" accept=".xlsx,.csv" class="visually-hidden">
-          <button type="button" class="btn" data-template="venues">Venue template download karo</button>
+          <button type="button" class="btn" data-template="venues">Download venue template</button>
         </div>
         <div class="upload-box">
-          <h3>Lectures (poora timetable)</h3>
+          <h3>Lectures (full timetable)</h3>
           <p class="muted">Columns: Day, Class, Subject Code, Teacher, Venue, Mode, Start, End</p>
-          <label class="btn btn-primary btn-big btn-file" for="uploadLecturesInput">Lecture file upload karo</label>
+          <label class="btn btn-primary btn-big btn-file" for="uploadLecturesInput">Upload lecture file</label>
           <input id="uploadLecturesInput" type="file" accept=".xlsx,.csv" class="visually-hidden">
-          <button type="button" class="btn" data-template="lectures">Lecture template download karo</button>
+          <button type="button" class="btn" data-template="lectures">Download lecture template</button>
         </div>
       </div>
-      <p class="muted">Upload karan naal purana data delete nahi hunda — same naam wala teacher/class/venue update ho jayega, nava add ho jayega.</p>
+      <p class="muted">Uploading does not delete your existing data — a teacher/class/venue with the same name is updated, and new ones are added.</p>
       <p id="uploadStatus" class="form-status" role="status" aria-live="polite"></p>
     </section>
 
     <!-- STEP 2: Lecture-wise entry per class -->
     <section id="lectureSection" class="card no-print" aria-labelledby="lectureHeading">
-      <h2 id="lectureHeading">Step 2 — Class chuno, lecture pao</h2>
-      <p class="help-line">Ehda matlab: pehlan Din te Class select karo. Fer thalle Lecture 1, Lecture 2… vich time, subject, teacher te venue bharo. Har change aap save ho janda hai. Venue/teacher de naal <strong>Free</strong> ya <strong>Busy</strong> likhya aayega.</p>
+      <h2 id="lectureHeading">Step 2 — Choose a class, add lectures</h2>
+      <p class="help-line">What this means: first select the Day and Class. Then fill in the time, subject, teacher and venue under Lecture 1, Lecture 2 and so on. Every change saves automatically. Each venue/teacher is marked <strong>Free</strong> or <strong>Busy</strong>.</p>
       <div class="lecture-pickers">
         <div class="field">
-          <label for="lectureDay">Din (Day)</label>
+          <label for="lectureDay">Day</label>
           <select id="lectureDay" class="big-select"></select>
         </div>
         <div class="field">
@@ -110,18 +110,18 @@
       </div>
       <div id="lectureRows" class="lecture-rows"></div>
       <div class="form-actions">
-        <button type="button" class="btn btn-primary btn-big" id="addLectureButton">+ Lecture add karo</button>
+        <button type="button" class="btn btn-primary btn-big" id="addLectureButton">+ Add lecture</button>
         <span id="lectureStatus" class="form-status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
     <!-- Free venue / rotation -->
     <section id="rotationSection" class="card no-print" aria-labelledby="rotationHeading">
-      <h2 id="rotationHeading">Free Venue / Rotation — khaali room labho</h2>
-      <p class="help-line">Ehda matlab: venues ghat ne te classes zyada, is layi rotation chalda hai. Din te time select karo — ethe dikhega kehda venue <strong>free</strong> hai, kehdi class kol <strong>room nahi</strong> hai, te kehda teacher free hai. Fer ik click naal oh class nu free venue vich lecture laga do.</p>
+      <h2 id="rotationHeading">Free Venue / Rotation — find a free room</h2>
+      <p class="help-line">What this means: there are fewer venues than classes, so classes rotate into rooms. Select a day and time — you will see which venue is <strong>free</strong>, which class has <strong>no room</strong>, and which teacher is free. Then put that class into a free venue with one click.</p>
       <div class="lecture-pickers">
         <div class="field">
-          <label for="rotationDay">Din (Day)</label>
+          <label for="rotationDay">Day</label>
           <select id="rotationDay" class="big-select"></select>
         </div>
         <div class="field">
@@ -146,8 +146,8 @@
           <ul id="busyVenuesList" class="simple-list"></ul>
         </div>
         <div class="rotation-box">
-          <h3>Room bina classes</h3>
-          <p class="muted">Ehna classes kol is time koi lecture/room nahi — ehna nu free venue vich pa sakde ho.</p>
+          <h3>Classes with no room</h3>
+          <p class="muted">These classes have no lecture/room at this time — you can put them into a free venue.</p>
           <ul id="roomlessClassesList" class="simple-list"></ul>
         </div>
         <div class="rotation-box">
@@ -156,10 +156,10 @@
         </div>
       </div>
 
-      <h3>Quick lecture lagao (rotation)</h3>
+      <h3>Quick lecture (rotation)</h3>
       <form id="qaForm" class="form-grid" autocomplete="off">
         <div class="field">
-          <label for="qaClass">Class (room bina wali)</label>
+          <label for="qaClass">Class (with no room)</label>
           <select id="qaClass" required></select>
         </div>
         <div class="field">
@@ -175,25 +175,25 @@
           <input id="qaSubjectName" type="text" placeholder="Optional">
         </div>
         <div class="field">
-          <label for="qaTeacher">Teacher (free wale pehlan)</label>
+          <label for="qaTeacher">Teacher (free ones first)</label>
           <select id="qaTeacher" required></select>
         </div>
         <div class="field">
           <label for="qaMode">Mode</label>
           <select id="qaMode">
-            <option value="offline">Offline (venue vich)</option>
-            <option value="online-studio">Online — studio ton</option>
-            <option value="online-laptop">Online — teacher de laptop ton</option>
+            <option value="offline">Offline (in a venue)</option>
+            <option value="online-studio">Online — from studio</option>
+            <option value="online-laptop">Online — from teacher's laptop</option>
           </select>
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-big">Lecture laga do</button>
+          <button type="submit" class="btn btn-primary btn-big">Add this lecture</button>
           <span id="qaStatus" class="form-status" role="status" aria-live="polite"></span>
         </div>
       </form>
 
-      <h3>Rotation overview — kehda venue kadon free hai</h3>
-      <p class="muted">Rows = lecture time, columns = venues. <strong>FREE</strong> wala khaana matlab oh venue oh time khaali hai.</p>
+      <h3>Rotation overview — which venue is free when</h3>
+      <p class="muted">Rows = lecture time, columns = venues. A <strong>FREE</strong> cell means that venue is empty at that time.</p>
       <div class="table-scroll">
         <table class="data-table rotation-table" id="rotationTable">
           <thead></thead>
@@ -211,7 +211,7 @@
 
     <section id="timetableSection" class="card" aria-labelledby="timetableHeading">
       <div class="section-head no-print">
-        <h2 id="timetableHeading">Step 4 — Timetable (print karo)</h2>
+        <h2 id="timetableHeading">Step 4 — Timetable (print)</h2>
         <div class="head-actions">
           <button type="button" id="printButton" class="btn btn-primary btn-big">Print this day</button>
         </div>
@@ -228,7 +228,7 @@
       <p class="legend no-print">
         <span class="legend-swatch legend-error"></span> clash (error)
         <span class="legend-swatch legend-warning"></span> warning
-        &nbsp;Cell vich subject code, teacher te venue/mode dikhda hai.
+        &nbsp;Each cell shows the subject code, teacher and venue/mode.
       </p>
     </section>
 
@@ -244,13 +244,13 @@
 
     <section id="reportSection" class="card no-print" aria-labelledby="reportHeading">
       <h2 id="reportHeading">Step 3 — Clash check</h2>
-      <p class="help-line">Ehda matlab: je ik teacher, ik venue, ya ik class iko time do jagah lag jaye, oh clash ethe laal rang vich dikhega. Theek karo, eh list aap saaf ho jayegi.</p>
+      <p class="help-line">What this means: if one teacher, one venue or one class is booked in two places at the same time, that clash shows here in red. Fix it and this list clears automatically.</p>
       <div id="reportBody"></div>
     </section>
 
     <section id="entriesSection" class="card no-print" aria-labelledby="entriesHeading">
-      <h2 id="entriesHeading">Saare lectures (full list)</h2>
-      <p class="help-line">Ehda matlab: selected din de saare lectures ik list vich. Combined class / elective split warge khaas case ethe full form naal bhar sakde ho.</p>
+      <h2 id="entriesHeading">All lectures (full list)</h2>
+      <p class="help-line">What this means: all lectures for the selected day in one list. Special cases like combined classes / elective splits can be filled in here with the full form.</p>
       <form id="entryForm" class="form-grid" autocomplete="off">
         <input type="hidden" id="entryId">
         <div class="field">
@@ -276,15 +276,15 @@
         <div class="field">
           <label for="entryMode">Mode</label>
           <select id="entryMode" required>
-            <option value="offline">Offline (venue vich)</option>
-            <option value="online-studio">Online — studio ton</option>
-            <option value="online-laptop">Online — teacher de laptop ton</option>
+            <option value="offline">Offline (in a venue)</option>
+            <option value="online-studio">Online — from studio</option>
+            <option value="online-laptop">Online — from teacher's laptop</option>
           </select>
         </div>
         <div class="field">
           <label for="entryVenue">Venue</label>
           <select id="entryVenue"></select>
-          <small id="venueHint">Offline te studio class layi venue lazmi hai.</small>
+          <small id="venueHint">A venue is required for offline and studio classes.</small>
         </div>
         <div class="field">
           <label for="entryStart">Start time</label>
@@ -297,19 +297,19 @@
         <div class="field">
           <label for="entryCombined">Combined group (optional)</label>
           <input id="entryCombined" type="text" placeholder="e.g. COMB-1">
-          <small>Do classes ikathe padhaiyan jaan taan dono te same value pao.</small>
+          <small>If two classes are taught together, put the same value on both.</small>
         </div>
         <div class="field">
           <label for="entryElective">Elective group (optional)</label>
           <input id="entryElective" type="text" placeholder="e.g. ELE-1">
-          <small>Ik class de elective group iko time hon taan same value pao.</small>
+          <small>If elective groups of one class run at the same time, put the same value on them.</small>
         </div>
         <div class="field field-wide">
           <label for="entryNotes">Notes</label>
           <input id="entryNotes" type="text" placeholder="Optional note">
         </div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary" id="entrySubmit">Lecture add karo</button>
+          <button type="submit" class="btn btn-primary" id="entrySubmit">Add lecture</button>
           <button type="button" class="btn" id="entryCancel" hidden>Cancel edit</button>
           <span id="entryFormStatus" class="form-status" role="status"></span>
         </div>
@@ -331,8 +331,8 @@
     </section>
 
     <section id="mastersSection" class="card no-print" aria-labelledby="mastersHeading">
-      <h2 id="mastersHeading">Teachers, Venues &amp; Classes (ik-ik karke edit karo)</h2>
-      <p class="help-line">Ehda matlab: zyada data Step 1 vich Excel ton upload karo. Ethe sirf ik-adh naam theek karna hove taan use karo.</p>
+      <h2 id="mastersHeading">Teachers, Venues &amp; Classes (edit one by one)</h2>
+      <p class="help-line">What this means: upload most of your data from Excel in Step 1. Use this section only to fix the odd name or two.</p>
       <div class="masters-grid">
         <div class="master-block">
           <h3>Teachers</h3>
@@ -340,14 +340,14 @@
             <input type="hidden" id="teacherId">
             <div class="field"><label for="teacherName">Name</label>
               <input id="teacherName" type="text" required placeholder="e.g. Teacher A"></div>
-            <div class="field"><label for="teacherAlias">Short name / Alias (grid vich dikhda hai)</label>
+            <div class="field"><label for="teacherAlias">Short name / Alias (shown in the grid)</label>
               <input id="teacherAlias" type="text" placeholder="e.g. TA"></div>
             <div class="field"><label for="teacherDepartment">Department</label>
               <input id="teacherDepartment" type="text" placeholder="e.g. Commerce"></div>
-            <div class="field"><label for="teacherMax">Ik din vich max lectures (0 = default)</label>
+            <div class="field"><label for="teacherMax">Max lectures in one day (0 = default)</label>
               <input id="teacherMax" type="number" min="0" max="20" step="1" value="0"></div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="teacherSubmit">Teacher add karo</button>
+              <button type="submit" class="btn btn-primary" id="teacherSubmit">Add teacher</button>
               <button type="button" class="btn" id="teacherCancel" hidden>Cancel</button>
             </div>
           </form>
@@ -358,9 +358,9 @@
           <h3>Venues</h3>
           <form id="venueForm" class="form-stack" autocomplete="off">
             <input type="hidden" id="venueId">
-            <div class="field"><label for="venueCode">Code (grid vich dikhda hai)</label>
+            <div class="field"><label for="venueCode">Code (shown in the grid)</label>
               <input id="venueCode" type="text" required placeholder="e.g. Hall-1"></div>
-            <div class="field"><label for="venueName">Poora naam</label>
+            <div class="field"><label for="venueName">Full name</label>
               <input id="venueName" type="text" placeholder="e.g. Main Hall"></div>
             <div class="field"><label for="venueType">Type</label>
               <select id="venueType">
@@ -371,7 +371,7 @@
                 <option value="other">Other</option>
               </select></div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="venueSubmit">Venue add karo</button>
+              <button type="submit" class="btn btn-primary" id="venueSubmit">Add venue</button>
               <button type="button" class="btn" id="venueCancel" hidden>Cancel</button>
             </div>
           </form>
@@ -382,10 +382,10 @@
           <h3>Classes</h3>
           <form id="classForm" class="form-stack" autocomplete="off">
             <input type="hidden" id="classId">
-            <div class="field"><label for="className">Class da naam</label>
+            <div class="field"><label for="className">Class name</label>
               <input id="className" type="text" required placeholder="e.g. B.Com Sem 1"></div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="classSubmit">Class add karo</button>
+              <button type="submit" class="btn btn-primary" id="classSubmit">Add class</button>
               <button type="button" class="btn" id="classCancel" hidden>Cancel</button>
             </div>
           </form>
@@ -396,7 +396,7 @@
     </section>
 
     <section id="workloadSection" class="card no-print" aria-labelledby="workloadHeading">
-      <h2 id="workloadHeading">Teacher workload — kinne lecture lage</h2>
+      <h2 id="workloadHeading">Teacher workload — how many lectures each teacher has</h2>
       <p id="workloadNote" class="muted"></p>
       <div class="table-scroll">
         <table class="data-table" id="workloadTable">
@@ -404,7 +404,7 @@
             <tr>
               <th scope="col" rowspan="2">Teacher</th>
               <th scope="colgroup" colspan="4" id="workloadDayHead">Selected day</th>
-              <th scope="colgroup" colspan="4">Poora hafta</th>
+              <th scope="colgroup" colspan="4">Whole week</th>
             </tr>
             <tr>
               <th scope="col">Offline</th><th scope="col">Studio</th><th scope="col">Laptop</th><th scope="col">Total</th>
@@ -418,9 +418,9 @@
 
     <section id="settingsSection" class="card no-print" aria-labelledby="settingsHeading">
       <h2 id="settingsHeading">Settings, backup &amp; save</h2>
-      <p class="help-line">Ehda matlab: institute da naam, title te dates ethe bharo — eh print te dikhange. Sab kuch is browser di database vich aap save hunda hai; backup file download karke doosre computer te le ja sakde ho.</p>
+      <p class="help-line">What this means: fill in your institute name, title and dates here — they appear on the printout. Everything saves automatically in this browser's database; download a backup file to take it to another computer.</p>
       <form id="settingsForm" class="form-grid" autocomplete="off">
-        <div class="field"><label for="setInstitution">Institute da naam</label>
+        <div class="field"><label for="setInstitution">Institute name</label>
           <input id="setInstitution" type="text" placeholder="e.g. Demo Institute"></div>
         <div class="field"><label for="setTitle">Timetable title</label>
           <input id="setTitle" type="text" placeholder="e.g. Weekend PCP Timetable"></div>
@@ -430,35 +430,35 @@
           <input id="setDates" type="text" placeholder="e.g. Saturdays &amp; Sundays, Jan-Feb"></div>
         <div class="field"><label for="setReporting">Reporting time note</label>
           <input id="setReporting" type="text" placeholder="e.g. Teachers report by 9:00 AM"></div>
-        <div class="field"><label for="setMaxPerDay">Ik teacher de ik din vich max lectures (default)</label>
+        <div class="field"><label for="setMaxPerDay">Max lectures for one teacher in one day (default)</label>
           <input id="setMaxPerDay" type="number" min="0" max="20" step="1"></div>
-        <div class="field field-wide"><label for="setNotes">Notes (timetable de thalle print honge)</label>
+        <div class="field field-wide"><label for="setNotes">Notes (printed below the timetable)</label>
           <textarea id="setNotes" rows="3"></textarea></div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Settings save karo</button>
+          <button type="submit" class="btn btn-primary">Save settings</button>
           <span id="settingsStatus" class="form-status" role="status"></span>
         </div>
       </form>
 
       <h3>Database, backup &amp; export</h3>
       <p class="muted">
-        Sab kuch is browser di database (IndexedDB) vich is device te auto-save hunda hai.
-        Kuch vi internet te upload nahi hunda. Backup file naal timetable doosre computer te le jao.
+        Everything auto-saves in this browser's database (IndexedDB) on this device.
+        Nothing is uploaded to the internet. Use a backup file to move your timetable to another computer.
       </p>
       <div class="data-actions">
-        <button type="button" class="btn" id="exportJsonButton">Backup download karo (JSON)</button>
-        <label class="btn btn-file" for="importJsonInput">Backup import karo (JSON)</label>
+        <button type="button" class="btn" id="exportJsonButton">Download backup (JSON)</button>
+        <label class="btn btn-file" for="importJsonInput">Import backup (JSON)</label>
         <input id="importJsonInput" type="file" accept="application/json,.json" class="visually-hidden">
-        <button type="button" class="btn" id="exportCsvButton">Lectures download karo (CSV / Excel)</button>
-        <button type="button" class="btn" id="resetDemoButton">Dummy data wapis lao</button>
-        <button type="button" class="btn btn-danger" id="clearAllButton">Saara data clear karo</button>
+        <button type="button" class="btn" id="exportCsvButton">Download lectures (CSV / Excel)</button>
+        <button type="button" class="btn" id="resetDemoButton">Restore dummy data</button>
+        <button type="button" class="btn btn-danger" id="clearAllButton">Clear all data</button>
       </div>
       <p id="dataStatus" class="form-status" role="status"></p>
     </section>
   </main>
 
   <footer class="app-footer no-print">
-    <p>Class Timetable Builder — free and open source (MIT). Dummy data naal aanda hai; apna institute, teachers te venues aap pao. Tuhada data is browser ton bahar nahi janda.</p>
+    <p>Class Timetable Builder — free and open source (MIT). It comes with dummy data; enter your own institute, teachers and venues. Your data never leaves this browser.</p>
   </footer>
 
   <script src="clash.js"></script>
