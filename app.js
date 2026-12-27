@@ -98,7 +98,7 @@ function seedState() {
       session: "2026-27",
       datesText: "Saturdays (online) and Sundays (offline)",
       reportingTime: "Teachers are requested to report 15 minutes before their first class.",
-      notes: "Eh dummy sample data hai. Step 1 vich apne Teachers, Classes te Venues Excel ton upload karo, fer Step 2 vich lectures pao.",
+      notes: "This is dummy sample data. Upload your Teachers, Classes and Venues from Excel in Step 1, then add lectures in Step 2.",
       maxClassesPerTeacherPerDay: 4
     },
     teachers, venues, classes, entries
@@ -328,7 +328,7 @@ function renderGrid() {
     table.querySelector("thead").innerHTML = "";
     table.querySelector("tbody").innerHTML =
       '<tr><td class="empty-cell">No lectures on ' + esc(selectedDay) +
-      " yet. Step 2 vich class chuno te lecture add karo.</td></tr>";
+      " yet. Choose a class in Step 2 and add a lecture.</td></tr>";
     return;
   }
 
@@ -585,7 +585,7 @@ function resetEntryForm(keepDay) {
   $("entryId").value = "";
   $("entryDay").value = keepDay || selectedDay;
   $("entryMode").value = "offline";
-  $("entrySubmit").textContent = "Lecture add karo";
+  $("entrySubmit").textContent = "Add lecture";
   $("entryCancel").hidden = true;
   renderEntryFormOptions();
   setEntryFormStatus("");
@@ -607,7 +607,7 @@ function fillEntryForm(entry) {
   $("entryCombined").value = entry.combinedGroup || "";
   $("entryElective").value = entry.electiveGroup || "";
   $("entryNotes").value = entry.notes || "";
-  $("entrySubmit").textContent = "Lecture save karo";
+  $("entrySubmit").textContent = "Save lecture";
   $("entryCancel").hidden = false;
   $("entriesSection").scrollIntoView({ behavior: "smooth", block: "start" });
   $("entrySubjectCode").focus();
@@ -655,7 +655,7 @@ function initEntryForm() {
       }
     });
     resetEntryForm(entry.day);
-    setEntryFormStatus(isEdit ? "Lecture save ho gaya." : "Lecture add ho gaya. Step 3 vich clash check karo.");
+    setEntryFormStatus(isEdit ? "Lecture saved." : "Lecture added. Check clashes in Step 3.");
   });
 }
 
@@ -762,7 +762,7 @@ function initListActions() {
       if (!entry) return;
       const copy = Object.assign({}, entry, { id: uid("entry") });
       update(() => state.entries.push(copy));
-      setEntryFormStatus("Lecture duplicate ho gaya — copy nu edit kar lavo. Clash check karo.");
+      setEntryFormStatus("Lecture duplicated — edit the copy, then check clashes.");
     } else if (action === "delete-entry") {
       const entry = byId(state.entries, id);
       if (!entry) return;
@@ -807,9 +807,9 @@ function initListActions() {
       const label = item.name || item.code || kind;
       if (used > 0) {
         setMasterStatus(
-          "Cannot delete " + label + ": eh " + used +
+          "Cannot delete " + label + ": it is used in " + used +
           " lecture" + (used === 1 ? "" : "s") +
-          " vich use ho reha hai. Pehlan oh lectures change/delete karo.",
+          ". First change or delete those lectures.",
           true
         );
         return;
@@ -927,7 +927,7 @@ function initSettingsAndData() {
       ].map(csvCell).join(","));
     });
     download("timetable-entries.csv", lines.join("\n"), "text/csv");
-    setDataStatus("Lectures CSV download ho gaya (" + sorted.length + " lectures). Excel vich khul jayega.");
+    setDataStatus("Lectures CSV downloaded (" + sorted.length + " lectures). It will open in Excel.");
   });
 
   $("resetDemoButton").addEventListener("click", () => {
@@ -950,7 +950,7 @@ function initSettingsAndData() {
     resetEntryForm();
     renderAll();
     persist();
-    setDataStatus("Saara data clear ho gaya. Step 1 vich Excel ton teachers/classes/venues upload karo.");
+    setDataStatus("All data cleared. Upload teachers/classes/venues from Excel in Step 1.");
   });
 
   $("printButton").addEventListener("click", () => window.print());
@@ -962,7 +962,7 @@ function renderDataCounts() {
   const el = $("dataCounts");
   if (!el) return;
   el.textContent =
-    "Hun app vich: " + state.teachers.length + " teachers · " +
+    "Now in the app: " + state.teachers.length + " teachers · " +
     state.classes.length + " classes · " + state.venues.length +
     " venues · " + state.entries.length + " lectures";
 }
@@ -975,9 +975,9 @@ function setUploadStatus(message, isError) {
 
 async function handleUpload(kind, file) {
   const Imp = window.TimetableImport;
-  if (!Imp) { setUploadStatus("Upload feature load nahi hoya. Page refresh karo.", true); return; }
+  if (!Imp) { setUploadStatus("The upload feature did not load. Please refresh the page.", true); return; }
   const name = (file.name || "").toLowerCase();
-  setUploadStatus("File padh reha haan: " + file.name + " …");
+  setUploadStatus("Reading file: " + file.name + " …");
   try {
     let rows;
     if (name.endsWith(".csv") || file.type === "text/csv") {
@@ -985,11 +985,11 @@ async function handleUpload(kind, file) {
     } else if (name.endsWith(".xlsx")) {
       rows = await Imp.parseXLSX(await file.arrayBuffer());
     } else {
-      setUploadStatus("Sirf .xlsx ya .csv file upload karo. Excel vich Save As karke CSV vi bana sakde ho.", true);
+      setUploadStatus("Please upload only an .xlsx or .csv file. In Excel you can also use Save As to make a CSV.", true);
       return;
     }
     if (!rows || rows.length < 2) {
-      setUploadStatus("File vich data nahi milya. Pehli row vich column naam (Name, Class, Code…) te thalle data hona chahida hai.", true);
+      setUploadStatus("No data found in the file. The first row should have column names (Name, Class, Code…) with data below.", true);
       return;
     }
     const fn = {
@@ -1001,27 +1001,27 @@ async function handleUpload(kind, file) {
     const result = fn(state, rows, uid);
     update(() => {});
     const label = { teachers: "teachers", classes: "classes", venues: "venues", lectures: "lectures" }[kind];
-    let message = "Ho gaya: " + result.added + " " + label + " add hoye, " +
-      result.updated + " update hoye";
+    let message = "Done: " + result.added + " " + label + " added, " +
+      result.updated + " updated";
     if (result.createdMasters) {
       const c = result.createdMasters;
       const parts = [];
-      if (c.teachers) parts.push(c.teachers + " nave teachers");
-      if (c.classes) parts.push(c.classes + " naviya classes");
-      if (c.venues) parts.push(c.venues + " nave venues");
-      if (parts.length) message += " (" + parts.join(", ") + " aap ban gaye)";
+      if (c.teachers) parts.push(c.teachers + " new teachers");
+      if (c.classes) parts.push(c.classes + " new classes");
+      if (c.venues) parts.push(c.venues + " new venues");
+      if (parts.length) message += " (" + parts.join(", ") + " created automatically)";
     }
     if (result.skipped && result.skipped.length) {
-      message += ". " + result.skipped.length + " rows skip hoyiya: " +
+      message += ". " + result.skipped.length + " rows skipped: " +
         result.skipped.slice(0, 5)
           .map((s) => "row " + s.row + " (" + s.reason + ")").join("; ");
     }
-    message += ". Hun Step 2 vich lectures pao, Step 3 vich clash check karo.";
+    message += ". Now add lectures in Step 2 and check clashes in Step 3.";
     setUploadStatus(message, result.added + result.updated === 0);
   } catch (err) {
     setUploadStatus(
-      "File padhi nahi gayi: " + (err && err.message ? err.message : err) +
-      " — Excel vich file nu Save As → CSV karke fer upload kar ke dekho.",
+      "Could not read the file: " + (err && err.message ? err.message : err) +
+      " — in Excel, use Save As → CSV and upload that file instead.",
       true
     );
   }
@@ -1048,12 +1048,12 @@ function initUpload() {
       const kind = button.dataset.template;
       const Imp = window.TimetableImport;
       if (!Imp || !Imp.templateCSV) {
-        setUploadStatus("Template load nahi hoya. Page refresh karo.", true);
+        setUploadStatus("The template did not load. Please refresh the page.", true);
         return;
       }
       download("class-timetable-builder-" + kind + "-template.csv", Imp.templateCSV(kind), "text/csv");
       setUploadStatus(
-        "Template download ho gaya. Excel vich kholo, apna data bharo, save karo, fer upar wale button naal upload kar do."
+        "Template downloaded. Open it in Excel, fill in your data, save it, then upload it with the button above."
       );
     });
   });
@@ -1124,7 +1124,7 @@ function setLectureStatus(message, isError) {
 }
 
 function lectureTeacherOptions(entry) {
-  let html = '<option value="">Teacher chuno</option>';
+  let html = '<option value="">Choose a teacher</option>';
   html += state.teachers.map((teacher) => {
     const busy = busyEntryForTeacher(teacher.id, entry.day, entry.start, entry.end, entry.id);
     const label = teacher.name + (teacher.alias ? " (" + teacher.alias + ")" : "") +
@@ -1136,7 +1136,7 @@ function lectureTeacherOptions(entry) {
 }
 
 function lectureVenueOptions(entry) {
-  let html = '<option value="">Venue chuno</option>';
+  let html = '<option value="">Choose a venue</option>';
   html += state.venues.map((venue) => {
     const busy = busyEntryForVenue(venue.id, entry.day, entry.start, entry.end, entry.id);
     const label = venue.code + (venue.name ? " — " + venue.name : "") +
@@ -1163,13 +1163,13 @@ function renderLectureEntry() {
     lectureClassId = state.classes.length ? state.classes[0].id : "";
   }
   classSelect.innerHTML = optionsHtml(
-    state.classes, (c) => c.id, (c) => c.name, "Class chuno");
+    state.classes, (c) => c.id, (c) => c.name, "Choose a class");
   classSelect.value = lectureClassId;
 
   if (!lectureClassId) {
     rowsWrap.innerHTML =
-      '<p class="empty-note">Pehla Step 1 vich classes upload karo, ya thalle ' +
-      '"Teachers, Venues &amp; Classes" vich ik class add karo.</p>';
+      '<p class="empty-note">First upload classes in Step 1, or add a class below under ' +
+      '"Teachers, Venues &amp; Classes".</p>';
     return;
   }
   const cls = byId(state.classes, lectureClassId);
@@ -1182,7 +1182,7 @@ function renderLectureEntry() {
   if (lectures.length === 0) {
     rowsWrap.innerHTML =
       '<p class="empty-note">' + esc(cls ? cls.name : "") + " — " + esc(selectedDay) +
-      ' nu haje koi lecture nahi. Thalle "+ Lecture add karo" dabao.</p>';
+      ' has no lectures yet. Press "+ Add lecture" below.</p>';
     return;
   }
 
@@ -1193,7 +1193,7 @@ function renderLectureEntry() {
     return (
       '<div class="lecture-row' + (errorIds.has(entry.id) ? " lecture-row-error" : "") + '">' +
       '<div class="lecture-number">Lecture ' + (index + 1) +
-      (errorIds.has(entry.id) ? '<span class="lecture-clash">Clash hai — Step 3 dekho</span>' : "") +
+      (errorIds.has(entry.id) ? '<span class="lecture-clash">Clash — see Step 3</span>' : "") +
       "</div>" +
       '<div class="lecture-fields">' +
       '<div class="field field-time"><label>Start</label>' +
@@ -1211,12 +1211,12 @@ function renderLectureEntry() {
       '<div class="field"><label>Venue</label>' +
       '<select ' + field("venueId") + (laptop ? " disabled" : "") + ">" +
       lectureVenueOptions(entry) + "</select>" +
-      (laptop ? '<small>Laptop class layi venue nahi chahida.</small>' : "") + "</div>" +
+      (laptop ? '<small>No venue needed for a laptop class.</small>' : "") + "</div>" +
       '<div class="field"><label>Mode</label>' +
       '<select ' + field("mode") + ">" +
-      '<option value="offline"' + (entry.mode === "offline" ? " selected" : "") + ">Offline (venue vich)</option>" +
-      '<option value="online-studio"' + (entry.mode === "online-studio" ? " selected" : "") + ">Online — studio ton</option>" +
-      '<option value="online-laptop"' + (laptop ? " selected" : "") + ">Online — laptop ton</option>" +
+      '<option value="offline"' + (entry.mode === "offline" ? " selected" : "") + ">Offline (in a venue)</option>" +
+      '<option value="online-studio"' + (entry.mode === "online-studio" ? " selected" : "") + ">Online — from studio</option>" +
+      '<option value="online-laptop"' + (laptop ? " selected" : "") + ">Online — from laptop</option>" +
       "</select></div>" +
       '<div class="field lecture-delete-field"><label>&nbsp;</label>' +
       '<button type="button" class="btn btn-danger" data-delete-lecture="' + esc(entry.id) +
@@ -1254,7 +1254,7 @@ function initLectureEntry() {
       const start = fieldName === "start" ? value : entry.start;
       const end = fieldName === "end" ? value : entry.end;
       if (!start || !end || end <= start) {
-        setLectureStatus("End time start ton baad hona chahida hai.", true);
+        setLectureStatus("End time must be after start time.", true);
         renderLectureEntry();
         return;
       }
@@ -1263,23 +1263,23 @@ function initLectureEntry() {
       entry[fieldName] = typeof value === "string" ? value.trim() : value;
       if (entry.mode === "online-laptop") entry.venueId = "";
     });
-    setLectureStatus("Save ho gaya. Clash hai taan Step 3 vich dikhega.");
+    setLectureStatus("Saved. If there is a clash, it will show in Step 3.");
   });
   $("lectureRows").addEventListener("click", (event) => {
     const button = event.target.closest("[data-delete-lecture]");
     if (!button) return;
     const entry = byId(state.entries, button.dataset.deleteLecture);
     if (!entry) return;
-    if (!window.confirm("Eh lecture delete karna hai? (" + entry.start + " " +
+    if (!window.confirm("Delete this lecture? (" + entry.start + " " +
         (entry.subjectCode || "") + ")")) return;
     update(() => {
       state.entries = state.entries.filter((item) => item.id !== entry.id);
     });
-    setLectureStatus("Lecture delete ho gaya.");
+    setLectureStatus("Lecture deleted.");
   });
   $("addLectureButton").addEventListener("click", () => {
     if (!lectureClassId) {
-      setLectureStatus("Pehla class chuno (Step 1 vich classes upload karo).", true);
+      setLectureStatus("Choose a class first (upload classes in Step 1).", true);
       return;
     }
     const existing = state.entries
@@ -1307,7 +1307,7 @@ function initLectureEntry() {
     };
     update(() => state.entries.push(entry));
     setLectureStatus(
-      "Nava lecture add ho gaya (" + start + "–" + end + "). Subject code bharo, teacher te venue check kar lavo.");
+      "New lecture added (" + start + "–" + end + "). Fill in the subject code, and check the teacher and venue.");
     const codeInput = $("lectureRows").querySelector(
       '[data-lecture-id="' + entry.id + '"][data-field="subjectCode"]');
     if (codeInput) codeInput.focus();
@@ -1359,7 +1359,7 @@ function renderRotation() {
       esc(slot.start) + "–" + esc(slot.end) + "</option>").join("") +
     '<option value="custom"' +
     (slots.some((s) => s.key === currentKey) ? "" : " selected") +
-    ">Apna time (custom)</option>";
+    ">Custom time</option>";
   $("rotationStart").value = rotationStart;
   $("rotationEnd").value = rotationEnd;
 
@@ -1369,7 +1369,7 @@ function renderRotation() {
       "<strong>" + esc(v.code) + "</strong>" +
       (v.name ? " — " + esc(v.name) : "") +
       ' <span class="tag tag-free">FREE</span>'),
-    "Is time koi venue free nahi hai."
+    "No venue is free at this time."
   );
   $("busyVenuesList").innerHTML = simpleList(
     avail.busyVenues.map(({ venue, entry }) => {
@@ -1378,18 +1378,18 @@ function renderRotation() {
         esc(cls ? cls.name : "") + " (" + esc(entry.subjectCode || "") + ") " +
         esc(entry.start) + "–" + esc(entry.end);
     }),
-    "Koi venue busy nahi hai."
+    "No venue is busy at this time."
   );
   $("roomlessClassesList").innerHTML = simpleList(
     avail.roomlessClasses.map((cls) => "<strong>" + esc(cls.name) + "</strong>"),
-    "Saariyan classes kol is time lecture hai."
+    "Every class has a lecture at this time."
   );
   $("freeTeachersList").innerHTML = simpleList(
     avail.freeTeachers.map((t) =>
       "<strong>" + esc(t.name) + "</strong>" +
       (t.alias ? " (" + esc(t.alias) + ")" : "") +
       (t.department ? " — " + esc(t.department) : "")),
-    "Is time koi teacher free nahi hai."
+    "No teacher is free at this time."
   );
 
   const keepQa = {
@@ -1399,18 +1399,18 @@ function renderRotation() {
   };
   $("qaClass").innerHTML =
     avail.roomlessClasses.map((cls) =>
-      '<option value="' + esc(cls.id) + '">' + esc(cls.name) + " — room nahi hai</option>").join("") +
+      '<option value="' + esc(cls.id) + '">' + esc(cls.name) + " — no room</option>").join("") +
     avail.busyClasses.map((cls) =>
-      '<option value="' + esc(cls.id) + '">' + esc(cls.name) + " — lecture hai is time</option>").join("");
+      '<option value="' + esc(cls.id) + '">' + esc(cls.name) + " — has a lecture at this time</option>").join("");
   $("qaVenue").innerHTML =
-    '<option value="">Venue chuno</option>' +
+    '<option value="">Choose a venue</option>' +
     avail.freeVenues.map((v) =>
       '<option value="' + esc(v.id) + '">' + esc(v.code) + " — FREE</option>").join("") +
     avail.busyVenues.map(({ venue, entry }) =>
       '<option value="' + esc(venue.id) + '">' + esc(venue.code) + " — " +
       esc(busyLabel(entry)) + "</option>").join("");
   $("qaTeacher").innerHTML =
-    '<option value="">Teacher chuno</option>' +
+    '<option value="">Choose a teacher</option>' +
     avail.freeTeachers.map((t) =>
       '<option value="' + esc(t.id) + '">' + esc(t.name) +
       (t.alias ? " (" + esc(t.alias) + ")" : "") + " — Free</option>").join("") +
@@ -1457,7 +1457,7 @@ function renderRotationOverview(slots) {
     table.querySelector("thead").innerHTML = "";
     table.querySelector("tbody").innerHTML =
       '<tr><td class="empty-cell">' + esc(rotationDay) +
-      " nu haje koi lecture/venue nahi hai.</td></tr>";
+      " has no lectures/venues yet.</td></tr>";
     return;
   }
   table.querySelector("thead").innerHTML =
@@ -1527,7 +1527,7 @@ function initRotation() {
   $("qaForm").addEventListener("submit", (event) => {
     event.preventDefault();
     if (!rotationStart || !rotationEnd || rotationEnd <= rotationStart) {
-      setQaStatus("Time theek karo: end time start ton baad hona chahida hai.", true);
+      setQaStatus("Please fix the time: end time must be after start time.", true);
       return;
     }
     const mode = $("qaMode").value;
@@ -1544,17 +1544,17 @@ function initRotation() {
       end: rotationEnd,
       combinedGroup: "", electiveGroup: "", notes: "Rotation lecture"
     };
-    if (!entry.classId) { setQaStatus("Pehla class chuno.", true); return; }
-    if (!entry.teacherId) { setQaStatus("Pehla teacher chuno.", true); return; }
+    if (!entry.classId) { setQaStatus("Choose a class first.", true); return; }
+    if (!entry.teacherId) { setQaStatus("Choose a teacher first.", true); return; }
     if (mode !== "online-laptop" && !entry.venueId) {
-      setQaStatus("Free venue chuno, ya mode laptop kar do.", true);
+      setQaStatus("Choose a free venue, or change the mode to laptop.", true);
       return;
     }
     update(() => state.entries.push(entry));
     const cls = classOf(entry);
     setQaStatus(
-      "Lecture lag gaya: " + (cls ? cls.name : "") + ", " + rotationDay + " " +
-      rotationStart + "–" + rotationEnd + ". Step 3 vich clash check kar lavo.");
+      "Lecture added: " + (cls ? cls.name : "") + ", " + rotationDay + " " +
+      rotationStart + "–" + rotationEnd + ". Check clashes in Step 3.");
     $("qaSubjectCode").value = "";
     $("qaSubjectName").value = "";
   });
